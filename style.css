@@ -1,0 +1,165 @@
+/* ===== GENERAL PAGE STYLE ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.5s ease;
+}
+
+/* ===== NAVIGATION BAR ===== */
+nav {
+    background-color: #08141f;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #00d4ff;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+.container {
+    padding: 40px;
+    text-align: center;
+}
+
+/* ===== PAGE BACKGROUNDS ===== */
+.home {
+    background-color: #0b1e2d;
+    color: white;
+}
+
+.structure {
+    background-color: #1a0f2e;
+    color: white;
+}
+
+.function {
+    background-color: #0f2e1a;
+    color: white;
+}
+
+.quiz {
+    background-color: #2e0f0f;
+    color: white;
+}
+
+/* ===== SECTION BOXES (for structure page) ===== */
+.section {
+    padding: 40px;
+    margin: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* COLORS FOR SECTIONS */
+.blue {
+    background-color: #1e90ff;
+}
+
+.purple {
+    background-color: #7d5fff;
+}
+
+.green {
+    background-color: #2ecc71;
+}
+
+.dark {
+    background-color: #1c1c1c;
+    color: white;
+}
+
+/* ===== IMAGES ===== */
+img {
+    width: 300px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 10px 20px;
+    background-color: #00d4ff;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+button:hover {
+    background-color: white;
+    color: black;
+}
+
+/* ===== LINKS ===== */
+a {
+    color: #00d4ff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+#quizForm {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 700px;
+    margin: auto;
+    text-align: left;
+}
+
+#quizForm p {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+input[type="radio"] {
+    margin: 5px;
+}
+
+#result {
+    font-size: 22px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+button {
+    margin-top: 15px;
+}#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: gold;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DNA Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="quiz">
+
+<!-- Confetti layer -->
+<div id="confetti"></div>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="structure.html">Structure</a>
+    <a href="function.html">Function</a>
+    <a href="quiz.html">Quiz</a>
+</nav>
+
+<div class="container">
+
+    <h1>DNA Quiz Challenge 🧬</h1>
+    <p>Test your knowledge of DNA structure and function</p>
+
+    <form id="quizForm">
+
+        <!-- EASY -->
+        <p>1. What does DNA stand for?</p>
+        <input type="radio" name="q1" value="correct"> Deoxyribonucleic Acid<br>
+        <input type="radio" name="q1" value="wrong"> Dynamic Nuclear Acid<br>
+
+        <p>2. Where is DNA found in a cell?</p>
+        <input type="radio" name="q2" value="correct"> Nucleus<br>
+        <input type="radio" name="q2" value="wrong"> Cytoplasm<br>
+
+        <p>3. What shape is DNA?</p>
+        <input type="radio" name="q3" value="correct"> Double Helix<br>
+        <input type="radio" name="q3" value="wrong"> Circle<br>
+
+        <!-- MEDIUM -->
+        <p>4. What are DNA building blocks called?</p>
+        <input type="radio" name="q4" value="correct"> Nucleotides<br>
+        <input type="radio" name="q4" value="wrong"> Amino acids<br>
+
+        <p>5. Which base pairs with Adenine?</p>
+        <input type="radio" name="q5" value="correct"> Thymine<br>
+        <input type="radio" name="q5" value="wrong"> Cytosine<br>
+
+        <p>6. What is DNA’s backbone made of?</p>
+        <input type="radio" name="q6" value="correct"> Sugar and Phosphate<br>
+        <input type="radio" name="q6" value="wrong"> Protein<br>
+
+        <p>7. Which base pairs with Guanine?</p>
+        <input type="radio" name="q7" value="correct"> Cytosine<br>
+        <input type="radio" name="q7" value="wrong"> Thymine<br>
+
+        <!-- HARD -->
+        <p>8. What is DNA’s main function?</p>
+        <input type="radio" name="q8" value="correct"> Store genetic information<br>
+        <input type="radio" name="q8" value="wrong"> Produce energy<br>
+
+        <p>9. What process uses DNA to make proteins?</p>
+        <input type="radio" name="q9" value="correct"> Protein synthesis<br>
+        <input type="radio" name="q9" value="wrong"> Respiration<br>
+
+        <p>10. What carries genetic information to offspring?</p>
+        <input type="radio" name="q10" value="correct"> DNA<br>
+        <input type="radio" name="q10" value="wrong"> Blood<br>
+
+        <br>
+
+        <button type="button" onclick="calculateScore()">Submit Quiz</button>
+
+    </form>
+
+    <br>
+
+    <h2 id="result"></h2>
+
+    <div id="answers"></div>
+
+    <br>
+
+    <button onclick="location.reload()">Retry Quiz</button>
+
+</div>
+
+<script>
+function calculateScore() {
+    let score = 0;
+
+    let answers = document.querySelectorAll('input[type="radio"]:checked');
+
+    answers.forEach((answer) => {
+        if (answer.value === "correct") {
+            score++;
+        }
+    });
+
+    let resultText = "";
+
+    if (score <= 4) {
+        resultText = "Score: " + score + "/10 — You need more practice 😕";
+    } 
+    else if (score <= 6) {
+        resultText = "Score: " + score + "/10 — Average understanding 🙂";
+    } 
+    else {
+        resultText = "Score: " + score + "/10 — Good job! 🔥";
+        launchConfetti();
+    }
+
+    document.getElementById("result").innerHTML = resultText;
+
+    showCorrectAnswers();
+}
+
+// 🧠 SHOW CORRECT ANSWERS
+function showCorrectAnswers() {
+    let answersBox = document.getElementById("answers");
+
+    answersBox.innerHTML = `
+        <h3>Correct Answers:</h3>
+        <p>1. Deoxyribonucleic Acid</p>
+        <p>2. Nucleus</p>
+        <p>3. Double Helix</p>
+        <p>4. Nucleotides</p>
+        <p>5. Thymine</p>
+        <p>6. Sugar and Phosphate</p>
+        <p>7. Cytosine</p>
+        <p>8. Store genetic information</p>
+        <p>9. Protein synthesis</p>
+        <p>10. DNA</p>
+    `;
+}
+
+// 🎉 CONFETTI
+function launchConfetti() {
+    let confetti = document.getElementById("confetti");
+
+    for (let i = 0; i < 30; i++) {
+        let piece = document.createElement("div");
+        piece.classList.add("piece");
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = randomColor();
+
+        confetti.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 3000);
+    }
+}
+
+function randomColor() {
+    let colors = ["#00d4ff", "#ffcc00", "#ff4d4d", "#7d5fff", "#2ecc71"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
